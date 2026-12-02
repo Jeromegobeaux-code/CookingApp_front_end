@@ -1,0 +1,15 @@
+<style>
+  :host
+  {
+    display: flex;
+    align-items: center;
+  }
+</style>
+<p class="flex-3">Mindji</p>
+@if(auth.isLoggedIn() == true){
+<p-avatar shape="circle" size="large" image="https://cdn.vectorstock.com/i/1000v/81/64/default-avatar-photo-placeholder-icon-grey-vector-38508164.jpg"></p-avatar>
+} @else {
+  <a routerLink="/login">
+  <i class="pi pi-user"></i>
+  </a>
+}
