@@ -2,10 +2,20 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
+import { providePrimeNG } from 'primeng/config';
+import Aura from '@primeuix/themes/aura';
+
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes), provideClientHydration()
-  ]
+    provideRouter(routes),
+    provideClientHydration(),
+    providePrimeNG({
+      license: "eyJpZCI6ImI5NTQ5OGQwLWNjMWEtNDIyNi04NjMzLTJlMDhmZGI3YTFkNSIsInByb2R1Y3QiOiJwcmltZXVpIiwidGllciI6ImNvbW11bml0eSIsInR5cGUiOiJkZXYiLCJpYXQiOjE3OTQyMzY3MzEsImV4cCI6MTgyNTc3MjczMX0.6LzWAayWtgMd34dQa-GmFrjqgXiO60nGMCUVWJlGdbEkHoydd6OkyAjhR6065maFCq4j2uV89Ql4LHuoOtKyBw",
+      theme: {
+        preset: Aura
+      },
+    }),
+  ],
 };
