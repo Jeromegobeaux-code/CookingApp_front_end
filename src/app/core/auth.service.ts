@@ -1,9 +1,11 @@
 import { HttpClient } from '@angular/common/http';
-import { Service, inject, signal, computed } from '@angular/core';
+import { Service, inject, signal, computed, PLATFORM_ID } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { jwtDecode } from 'jwt-decode';
-import { Router } from 'express';
+import { Router } from '@angular/router';
 import { environment } from '../../environments/environment';
+import { isPlatformBrowser } from '@angular/common';
+
 
 interface AuthResponse {
   token: string;
@@ -21,8 +23,9 @@ const TOKEN_KEY = 'auth_token';
 export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
+  private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
-  private token = signal<string | null>(localStorage.getItem(TOKEN_KEY));
+  private token = signal<string | null>(this.isBrowser ? localStorage.getItem(TOKEN_KEY) : null);
 
   readonly isLoggedIn = computed(() => {
     const t = this.token();
@@ -51,7 +54,7 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.removeItem(TOKEN_KEY);
+    if (this.isBrowser) localStorage.removeItem(TOKEN_KEY);
     this.token.set(null);
     this.router.navigate(['/login']);
   }
@@ -65,7 +68,7 @@ export class AuthService {
   }
 
   private setToken(token: string): void {
-    localStorage.setItem(TOKEN_KEY, token);
+    if (this.isBrowser) localStorage.setItem(TOKEN_KEY, token);
     this.token.set(token);
   }
 
