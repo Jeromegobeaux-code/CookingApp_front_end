@@ -3,5 +3,5 @@ export interface Environment {
 }
 
 export const environment: Environment = {
-  API: 'http://localhost:8080/api',
+  API: 'http://localhost:8080',
 };
