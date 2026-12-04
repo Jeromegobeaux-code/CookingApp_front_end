@@ -2,3 +2,33 @@
 
 @import 'tailwindcss';
 @import "primeicons/primeicons.css";
+@import '@fontsource/roboto/300.css';
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/500.css';
+@import '@fontsource/roboto/700.css';
+
+:root {
+  --app-font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+
+html,
+body,
+.p-component,
+button,
+input,
+textarea,
+select {
+  font-family: var(--app-font-family);
+}
+
+/* ---- Fond de page (PrimeNG ne le définit pas) ---- */
+body {
+  margin: 0;
+  background: var(--p-surface-50);
+  color: var(--p-text-color);
+}
+
+/* Mode sombre : même sélecteur que darkModeSelector dans app.config.ts */
+.app-dark body {
+  background: var(--p-surface-950);
+}

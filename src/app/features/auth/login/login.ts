@@ -3,9 +3,11 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../core/auth.service';
+import { InputText } from 'primeng/inputtext';
+import { ButtonDirective } from 'primeng/button';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, InputText, ButtonDirective],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',

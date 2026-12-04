@@ -3,21 +3,21 @@
   <h2>Connexion</h2>
 
   <label>Email
-    <input type="email" formControlName="email" />
+    <input pInputText type="email" formControlName="email" />
   </label>
   @if (form.controls.email.touched && form.controls.email.invalid) {
     <small>Email invalide</small>
   }
 
   <label>Mot de passe
-    <input type="password" formControlName="password" />
+    <input pInputText type="password" formControlName="password" />
   </label>
 
   @if (error()) { <p class="error">{{ error() }}</p> }
 
-  <button type="submit" [disabled]="form.invalid || loading()">
+  <button type="submit" pButton [disabled]="form.invalid || loading()">
     {{ loading() ? 'Connexion...' : 'Se connecter' }}
   </button>
 
-  <a routerLink="/register">Créer un compte</a>
+  <a routerLink="/register" pButton>Créer un compte</a>
 </form>
