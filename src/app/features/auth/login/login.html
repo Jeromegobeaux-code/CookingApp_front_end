@@ -1,23 +1,25 @@
-<h1>Happy to see you back !</h1>
-<form [formGroup]="form" (ngSubmit)="submit()">
-  <h2>Connexion</h2>
 
-  <label>Email
-    <input pInputText type="email" formControlName="email" />
-  </label>
-  @if (form.controls.email.touched && form.controls.email.invalid) {
-    <small>Email invalide</small>
-  }
+<div class="flex justify-center align-middle">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col p-6 bord bg-amber-100">
+  <h1 class="text-3xl">Connexion</h1>
+  <p class="mb-7 text-xs">Bon retour parmi nous !</p>
+  <div class="mb-5">
+    <span><label>Nom d'utilisateur</label></span>
+    <span><input pInputText type="text" formControlName="email" /></span>
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <small>Email invalide</small>
+    }
+  </div>
+  <div>
+    <span><label>Mot de passe</label></span>
+    <span><input pInputPassword  type="password" formControlName="password" /></span>
+  </div>
+    @if (error()) { <p class="error">{{ error() }}</p> }
 
-  <label>Mot de passe
-    <input pInputText type="password" formControlName="password" />
-  </label>
+    <button class="mt-7 mb-3" type="submit" pButton [disabled]="form.invalid || loading()">
+      {{ loading() ? 'Connexion...' : 'Se connecter' }}
+    </button>
 
-  @if (error()) { <p class="error">{{ error() }}</p> }
-
-  <button type="submit" pButton [disabled]="form.invalid || loading()">
-    {{ loading() ? 'Connexion...' : 'Se connecter' }}
-  </button>
-
-  <a routerLink="/register" pButton>Créer un compte</a>
-</form>
+    <a routerLink="/register" pButton>Créer un compte</a>
+  </form>
+</div>

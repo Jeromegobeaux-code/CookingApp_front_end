@@ -19,4 +19,20 @@ export const routes: Routes = [
     path: 'register',
     loadComponent: () => import('./features/auth/register/register').then((m) => m.Register),
   },
+  {
+    path: 'recipes',
+    loadComponent: () => import('./features/recipes/recipes').then((m) => m.Recipes),
+  },
+  {
+    path: 'planning',
+    loadComponent: () => import('./features/planning/planning').then((m) => m.Planning),
+  },
+  {
+    path: 'pantry',
+    loadComponent: () => import('./features/pantry/pantry').then((m) => m.Pantry),
+  },
+  {
+    path: 'groceries',
+    loadComponent: () => import('./features/groceries/groceries').then((m) => m.Groceries),
+  },
 ];

@@ -1,6 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+@import 'tailwindcss-primeui';
 @import "primeicons/primeicons.css";
 @import '@fontsource/roboto/300.css';
 @import '@fontsource/roboto/400.css';
@@ -31,4 +32,18 @@ body {
 /* Mode sombre : même sélecteur que darkModeSelector dans app.config.ts */
 .app-dark body {
   background: var(--p-surface-950);
+}
+@theme {
+  /* Roboto devient la police par défaut (font-sans) */
+  --font-sans: 'Roboto', system-ui, sans-serif;
+
+  /* Ta palette, lue depuis les variables générées par le preset */
+  --color-brand-blue-50: var(--p-blue-50);
+  --color-brand-blue-500: var(--p-blue-500);
+  --color-brand-blue-700: var(--p-blue-700);
+  --color-brand-red-500: var(--p-red-500);
+  --color-brand-teal-500: var(--p-teal-500);
+  --color-brand-amber-400: var(--p-amber-400);
+  --color-brand-navy-900: var(--p-navy-900);
+  /* ...ajoute les autres paliers dont tu as besoin */
 }
