@@ -6,7 +6,7 @@
   }
 </style>
 <img class="flex-3" src="../public/Logo.svg" alt="Mindji">
-@if(auth.isLoggedIn() == true){
+@if(auth.isAuthenticated() == true){
 <p-avatar shape="circle" size="large" image="https://cdn.vectorstock.com/i/1000v/81/64/default-avatar-photo-placeholder-icon-grey-vector-38508164.jpg"></p-avatar>
 } @else {
   <a routerLink="/login">

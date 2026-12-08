@@ -1,87 +1,79 @@
 import { HttpClient } from '@angular/common/http';
-import { Service, inject, signal, computed, PLATFORM_ID } from '@angular/core';
-import { Observable, tap } from 'rxjs';
-import { jwtDecode } from 'jwt-decode';
-import { Router } from '@angular/router';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { catchError, finalize, map, Observable, of, shareReplay, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { isPlatformBrowser } from '@angular/common';
+import { LoginRequest, AuthResponse, RegisterRequest, User } from './auth.model';
 
 
-interface AuthResponse {
-  token: string;
-}
-interface JwtPayload {
-  sub: string;
-  role?: string;
-  roles?: string[];
-  exp: number;
-}
-
-const TOKEN_KEY = 'auth_token';
-
-@Service()
+@Injectable({ providedIn: 'root' })
 export class AuthService {
-  private http = inject(HttpClient);
-  private router = inject(Router);
-  private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly http = inject(HttpClient);
+  private readonly api = `${environment.apiUrl}/auth`;
 
-  private token = signal<string | null>(this.isBrowser ? localStorage.getItem(TOKEN_KEY) : null);
+  // État privé, modifiable seulement ici
+  private readonly _accessToken = signal<string | null>(null);
+  private readonly _user = signal<User | null>(null);
 
-  readonly isLoggedIn = computed(() => {
-    const t = this.token();
-    return !!t && !this.isExpired(t);
-  });
+  // Ce que le reste de l'application peut lire
+  readonly user = this._user.asReadonly();
+  readonly isAuthenticated = computed(() => this._user() !== null);
 
-  readonly user = computed(() => {
-    const t = this.token();
-    return t ? this.decode(t) : null;
-  });
+  // Refresh en cours, partagé entre toutes les requêtes qui en ont besoin
+  private refreshInProgress$: Observable<string> | null = null;
 
-  readonly roles = computed(() => {
-    const u = this.user();
-    if (!u) return [];
-    return u.roles ?? (u.role ? [u.role] : []);
-  });
+  accessToken(): string | null {
+    return this._accessToken();
+  }
 
-  login(email: string, password: string): Observable<AuthResponse> {
+  login(credentials: LoginRequest): Observable<User> {
     return this.http
-      .post<AuthResponse>(`${environment.API}/auth/login`, { email, password })
-      .pipe(tap((res) => this.setToken(res.token)));
+      .post<AuthResponse>(`${this.api}/login`, credentials, { withCredentials: true })
+      .pipe(tap((res) => this.setSession(res)), map((res) => res.user));
   }
 
-  register(email: string, password: string): Observable<unknown> {
-    return this.http.post(`${environment.API}/auth/register`, { email, password });
+  register(data: RegisterRequest): Observable<User> {
+    return this.http
+      .post<AuthResponse>(`${this.api}/register`, data, { withCredentials: true })
+      .pipe(tap((res) => this.setSession(res)), map((res) => res.user));
   }
 
-  logout(): void {
-    if (this.isBrowser) localStorage.removeItem(TOKEN_KEY);
-    this.token.set(null);
-    this.router.navigate(['/login']);
-  }
-
-  getToken(): string | null {
-    return this.token();
-  }
-
-  hasRole(role: string): boolean {
-    return this.roles().includes(role) || this.roles().includes(`ROLE_${role}`);
-  }
-
-  private setToken(token: string): void {
-    if (this.isBrowser) localStorage.setItem(TOKEN_KEY, token);
-    this.token.set(token);
-  }
-
-  private decode(token: string): JwtPayload | null {
-    try {
-      return jwtDecode<JwtPayload>(token);
-    } catch {
-      return null;
+  /** Nouvel access token grâce au cookie. Un seul appel réseau même si plusieurs requêtes le demandent. */
+  refreshAccessToken(): Observable<string> {
+    if (!this.refreshInProgress$) {
+      this.refreshInProgress$ = this.http
+        .post<AuthResponse>(`${this.api}/refresh`, null, { withCredentials: true })
+        .pipe(
+          tap((res) => this.setSession(res)),
+          map((res) => res.accessToken),
+          finalize(() => (this.refreshInProgress$ = null)),
+          shareReplay(1),
+        );
     }
+    return this.refreshInProgress$;
   }
 
-  private isExpired(token: string): boolean {
-    const payload = this.decode(token);
-    return !payload || payload.exp * 1000 < Date.now();
+  /** Au démarrage : si le cookie est encore valable, l'utilisateur est reconnecté sans rien taper. */
+  restoreSession(): Observable<unknown> {
+    return this.refreshAccessToken().pipe(catchError(() => of(null)));
+  }
+
+  logout(): Observable<void> {
+    return this.http
+      .post<void>(`${this.api}/logout`, null, { withCredentials: true })
+      .pipe(
+        catchError(() => of(undefined)),        // même si l'API échoue, on vide la session locale
+        finalize(() => this.clearSession()),
+        map(() => undefined),
+      );
+  }
+
+  clearSession(): void {
+    this._accessToken.set(null);
+    this._user.set(null);
+  }
+
+  private setSession(res: AuthResponse): void {
+    this._accessToken.set(res.accessToken);
+    this._user.set(res.user);
   }
 }

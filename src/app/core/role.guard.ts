@@ -2,13 +2,25 @@ import { CanActivateFn } from '@angular/router';
 import { inject } from '@angular/core';
 import { AuthService } from './auth.service';
 import { Router } from '@angular/router';
+import { Role } from './auth.model';
 
-export const roleGuard: CanActivateFn = (route, state) => {
+export const authGuard: CanActivateFn = (route, state) => {
   const auth = inject(AuthService);
   const router = inject(Router);
-  const expected = route.data['role'] as string;
-
-  if (auth.isLoggedIn() && auth.hasRole(expected)) return true;
-
-  return router.createUrlTree(auth.isLoggedIn() ? ['/forbidden'] : ['/login']);
+  return auth.isAuthenticated()
+    ? true
+    : router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
 };
+
+/** Fabrique de guard : connecté ET avec le bon rôle. */
+export const roleGuard =
+  (role: Role): CanActivateFn =>
+  (route, state) => {
+    const auth = inject(AuthService);
+    const router = inject(Router);
+    const user = auth.user();
+    if (!user) {
+      return router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
+    }
+    return user.role === role ? true : router.createUrlTree(['/forbidden']);
+  };

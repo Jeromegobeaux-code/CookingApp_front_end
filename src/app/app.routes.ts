@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './core/auth.guard';
+import { authGuard, roleGuard } from './core/auth.guard';
 
 export const routes: Routes = [
   {
@@ -9,6 +9,7 @@ export const routes: Routes = [
   },
   {
     path: 'home',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/home/home').then((m) => m.Home),
   },
   {
@@ -21,18 +22,22 @@ export const routes: Routes = [
   },
   {
     path: 'recipes',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/recipes/recipes').then((m) => m.Recipes),
   },
   {
     path: 'planning',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/planning/planning').then((m) => m.Planning),
   },
   {
     path: 'pantry',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/pantry/pantry').then((m) => m.Pantry),
   },
   {
     path: 'groceries',
+    canActivate: [authGuard],
     loadComponent: () => import('./features/groceries/groceries').then((m) => m.Groceries),
   },
 ];
