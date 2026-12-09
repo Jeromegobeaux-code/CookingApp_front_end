@@ -1,25 +1,40 @@
+<div class="flex justify-center p-4">
+  <p-card class="w-full max-w-sm">
+    <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-6">
+      <h1 class="text-2xl font-semibold">Connexion</h1>
 
-<div class="flex justify-center align-middle">
-  <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col p-6 bord bg-amber-100">
-  <h1 class="text-3xl">Connexion</h1>
-  <p class="mb-7 text-xs">Bon retour parmi nous !</p>
-  <div class="mb-5">
-    <span><label>Nom d'utilisateur</label></span>
-    <span><input pInputText type="text" formControlName="email" /></span>
-    @if (form.controls.email.touched && form.controls.email.invalid) {
-      <small>Email invalide</small>
-    }
-  </div>
-  <div>
-    <span><label>Mot de passe</label></span>
-    <span><input pInputPassword  type="password" formControlName="password" /></span>
-  </div>
-    @if (error()) { <p class="error">{{ error() }}</p> }
+      @if (error()) {
+        <p-message severity="error">{{ error() }}</p-message>
+      }
 
-    <button class="mt-7 mb-3" type="submit" pButton [disabled]="form.invalid || loading()">
-      {{ loading() ? 'Connexion...' : 'Se connecter' }}
-    </button>
+      <div class="flex flex-col gap-1">
+        <p-floatlabel variant="on">
+          <input pInputText id="username" formControlName="username"
+                 autocomplete="username" class="w-full" />
+          <label for="username">Nom d'utilisateur</label>
+        </p-floatlabel>
+        @if (form.controls.username.touched && form.controls.username.invalid) {
+          <p-message severity="error" size="small" variant="simple">Le nom d'utilisateur est requis</p-message>
+        }
+      </div>
 
-    <a routerLink="/register" pButton>Créer un compte</a>
-  </form>
+      <div class="flex flex-col gap-1">
+        <p-floatlabel variant="on">
+          <p-password inputId="password" formControlName="password"
+                      [feedback]="false" [toggleMask]="true"
+                      styleClass="w-full" inputStyleClass="w-full" />
+          <label for="password">Mot de passe</label>
+        </p-floatlabel>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <p-message severity="error" size="small" variant="simple">Le mot de passe est requis</p-message>
+        }
+      </div>
+
+      <p-button type="submit" label="Se connecter" [loading]="loading()" styleClass="w-full" />
+
+      <p class="text-center text-sm">
+        Pas encore de compte ? <a routerLink="/register" class="underline">Créer un compte</a>
+      </p>
+    </form>
+  </p-card>
 </div>
