@@ -26,12 +26,14 @@ export class AuthService {
   }
 
   login(credentials: LoginRequest): Observable<User> {
+    if (environment.useMocks) return this.mockSession(credentials.username);
     return this.http
       .post<AuthResponse>(`${this.api}/login`, credentials, { withCredentials: true })
       .pipe(tap((res) => this.setSession(res)), map((res) => res.user));
   }
 
   register(data: RegisterRequest): Observable<User> {
+    if (environment.useMocks) return this.mockSession(data.username, data.email);
     return this.http
       .post<AuthResponse>(`${this.api}/register`, data, { withCredentials: true })
       .pipe(tap((res) => this.setSession(res)), map((res) => res.user));
@@ -54,6 +56,13 @@ export class AuthService {
 
   /** Au démarrage : si le cookie est encore valable, l'utilisateur est reconnecté sans rien taper. */
   restoreSession(): Observable<unknown> {
+    if (environment.useMocks) {
+      try {
+        const raw = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('mindji-demo-user') : null;
+        if (raw) this.setSession({ user: JSON.parse(raw) as User, accessToken: 'demo-token' });
+      } catch {}
+      return of(null);
+    }
     return this.refreshAccessToken().pipe(catchError(() => of(null)));
   }
 
@@ -68,8 +77,17 @@ export class AuthService {
   }
 
   clearSession(): void {
+    try { sessionStorage.removeItem('mindji-demo-user'); } catch {}
     this._accessToken.set(null);
     this._user.set(null);
+  }
+
+  /** MODE DÉMO : fausse connexion, aucun appel réseau (environment.useMocks = true). */
+  private mockSession(username: string, email?: string): Observable<User> {
+    const user: User = { id: 1, username, email: email ?? `${username}@mindji.demo`, role: 'user' };
+    this.setSession({ user, accessToken: 'demo-token' });
+    try { sessionStorage.setItem('mindji-demo-user', JSON.stringify(user)); } catch {}
+    return of(user);
   }
 
   private setSession(res: AuthResponse): void {

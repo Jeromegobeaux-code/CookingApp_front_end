@@ -1,1 +1,42 @@
-<p>details works!</p>
+<a routerLink="/recipes" class="text-primary underline">← Retour aux recettes</a>
+@if (recipe(); as r) {
+  <div class="flex items-center gap-4 mt-4 mb-6">
+    <span class="m-emoji" style="width:5rem;height:5rem;font-size:3rem" [style.background]="r.color">{{ r.emoji }}</span>
+    <div>
+      <h1 class="text-3xl font-bold">{{ r.title }}</h1>
+      <p class="text-muted-color">{{ r.minutes }} min · {{ r.servings }} pers. · {{ r.calories }} kcal / portion</p>
+      <div class="flex gap-1 mt-1">@for (t of r.tags; track t) { <span class="m-chip">{{ t }}</span> }</div>
+    </div>
+  </div>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    <section class="m-card">
+      <h2 class="text-xl font-semibold mb-2">Ingrédients</h2>
+      <ul>
+        @for (l of r.ingredients; track l.ingredientId) {
+          @let ing = data.ingredient(l.ingredientId);
+          @let ok = data.have(l.ingredientId) >= l.quantity;
+          <li class="flex items-center gap-2 py-1.5 border-b border-surface-200">
+            <i class="pi" [class.pi-check-circle]="ok" [class.pi-times-circle]="!ok" [style.color]="ok ? '#136f63' : '#d00000'"></i>
+            <span class="grow">{{ ing.name }}</span>
+            <span class="text-muted-color">{{ l.quantity }} {{ ing.unit }}</span>
+          </li>
+        }
+      </ul>
+      @if (!data.canCook(r)) {
+        <button type="button" class="m-btn mt-4" (click)="addMissing()"><i class="pi pi-shopping-cart"></i> Ajouter les manquants aux courses</button>
+      } @else {
+        <p class="mt-4 m-chip m-ok">Tu as tout ce qu'il faut 🎉</p>
+      }
+      @if (added()) { <p class="mt-2 text-sm" role="status">Ingrédients manquants ajoutés à ta liste de courses.</p> }
+    </section>
+    <section class="m-card">
+      <h2 class="text-xl font-semibold mb-2">Préparation</h2>
+      <ol class="list-decimal ml-5 flex flex-col gap-2">
+        @for (s of r.steps; track s) { <li>{{ s }}</li> }
+      </ol>
+    </section>
+  </div>
+} @else {
+  <p class="mt-6">Recette introuvable.</p>
+}

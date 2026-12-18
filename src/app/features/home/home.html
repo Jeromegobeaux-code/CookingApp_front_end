@@ -1,3 +1,63 @@
-<h1>Hello {{userName}}</h1>
-<h2>Next meals</h2>
+<h1 class="text-3xl font-bold">Bonjour {{ name() }} 👋</h1>
+<p class="text-muted-color mb-6 capitalize">{{ todayLabel }}</p>
 
+@if (data.shortages().length) {
+  <div class="m-alert mb-6" role="alert">
+    <i class="pi pi-exclamation-triangle mt-1"></i>
+    <div>
+      <strong>Il te manque des ingrédients pour tes repas des 2 prochains jours :</strong>
+      <ul class="list-disc ml-5 mt-1">
+        @for (s of data.shortages(); track s.ingredient.id) {
+          <li>{{ s.missing }} {{ s.ingredient.unit }} de {{ s.ingredient.name.toLowerCase() }} ({{ s.recipes.join(', ') }})</li>
+        }
+      </ul>
+      <a routerLink="/groceries" class="underline font-medium">Voir ma liste de courses</a>
+    </div>
+  </div>
+}
+
+<div class="grid gap-6 lg:grid-cols-3">
+  <section class="m-card lg:col-span-2">
+    <h2 class="text-xl font-semibold mb-2">Mes plats à venir</h2>
+    @for (d of days; track d.iso) {
+      <h3 class="font-medium mt-4 mb-2">{{ d.label }}</h3>
+      <div class="grid gap-3 sm:grid-cols-2">
+        @for (s of slots; track s.key) {
+          @let m = data.mealOn(d.iso, s.key);
+          @if (m) {
+            @let r = data.recipe(m.recipeId);
+            <a [routerLink]="['/recipes', r.id]" class="flex items-center gap-3 rounded-xl border border-surface-200 p-3 hover:shadow-md transition">
+              <span class="m-emoji" [style.background]="r.color">{{ r.emoji }}</span>
+              <span>
+                <span class="block text-xs uppercase text-muted-color">{{ s.label }}</span>
+                <span class="font-medium">{{ r.title }}</span>
+                <span class="block text-sm text-muted-color">{{ r.minutes }} min · {{ r.calories }} kcal</span>
+              </span>
+            </a>
+          } @else {
+            <div class="rounded-xl border border-dashed border-surface-300 p-3 text-muted-color">{{ s.label }} · rien de prévu</div>
+          }
+        }
+      </div>
+    }
+    <a routerLink="/planning" class="m-btn mt-5">Accéder au planning</a>
+  </section>
+
+  <div class="flex flex-col gap-6">
+    <section class="m-card">
+      <h2 class="text-xl font-semibold mb-3">Je peux cuisiner maintenant</h2>
+      @for (r of cookable(); track r.id) {
+        <a [routerLink]="['/recipes', r.id]" class="flex items-center gap-3 py-2 hover:underline">
+          <span class="m-emoji" [style.background]="r.color">{{ r.emoji }}</span>{{ r.title }}
+        </a>
+      } @empty {
+        <p class="text-muted-color">Aucune recette réalisable avec ton garde-manger.</p>
+      }
+    </section>
+    <section class="m-card grid grid-cols-3 text-center gap-2">
+      <div><div class="text-2xl font-bold">{{ data.recipes().length }}</div><div class="text-sm text-muted-color">Recettes</div></div>
+      <div><div class="text-2xl font-bold">{{ data.planned().length }}</div><div class="text-sm text-muted-color">Repas planifiés</div></div>
+      <div><div class="text-2xl font-bold">{{ data.shopping().length }}</div><div class="text-sm text-muted-color">À acheter</div></div>
+    </section>
+  </div>
+</div>

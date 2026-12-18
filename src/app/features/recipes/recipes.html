@@ -1,5 +1,31 @@
-<p>recipes works!</p>
-@for (recipe of recipes; track recipe.id)
-{
+<h1 class="text-3xl font-bold mb-4">Mon livre de recettes</h1>
+<div class="flex flex-wrap items-center gap-3 mb-3">
+  <input type="search" placeholder="Rechercher une recette…" aria-label="Rechercher une recette"
+         class="rounded-lg border border-surface-300 bg-surface-0 px-3 py-2 w-full sm:w-80"
+         [value]="query()" (input)="query.set($any($event.target).value)" />
+  <a routerLink="/recipes/new" class="m-btn"><i class="pi pi-plus"></i> Nouvelle recette</a>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+  @for (t of tags(); track t) {
+    <button type="button" class="m-chip cursor-pointer" [class.m-ok]="tag() === t" (click)="toggleTag(t)">{{ t }}</button>
+  }
+</div>
 
-}
+<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+  @for (r of filtered(); track r.id) {
+    <article class="m-card p-0 overflow-hidden flex flex-col">
+      <div class="h-28 grid place-items-center text-6xl" [style.background]="r.color">{{ r.emoji }}</div>
+      <div class="p-4 flex flex-col gap-2 grow">
+        <h2 class="text-lg font-semibold">{{ r.title }}</h2>
+        <div class="flex flex-wrap gap-1">
+          @for (t of r.tags.slice(0, 3); track t) { <span class="m-chip">{{ t }}</span> }
+          @if (data.canCook(r)) { <span class="m-chip m-ok">Réalisable</span> }
+        </div>
+        <p class="text-sm text-muted-color">{{ r.minutes }} min · {{ r.servings }} pers. · {{ r.calories }} kcal</p>
+        <a [routerLink]="['/recipes', r.id]" class="m-btn m-btn-outline mt-auto self-start">Consulter</a>
+      </div>
+    </article>
+  } @empty {
+    <p class="text-muted-color">Aucune recette ne correspond à ta recherche.</p>
+  }
+</div>

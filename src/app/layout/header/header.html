@@ -5,7 +5,7 @@
     align-items: center;
   }
 </style>
-<p class="flex-3">Mindji</p>
+<a routerLink="/home" class="flex-3 text-xl font-bold tracking-wide">🍲 Mindji</a>
 @if (auth.isAuthenticated()) {
   <button type="button" (click)="menu.toggle($event)"
           aria-label="Menu utilisateur" aria-haspopup="true">

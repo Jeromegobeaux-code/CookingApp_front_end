@@ -1,9 +1,8 @@
-<nav class="p-3 bg rounded-3xl">
-  <ul class="flex align-content: center; justify-content: center;">
-    <a routerLink="/home"><li class="rounded-xs p-3 hover:bg-blue-300"> <i class="pi pi-home"></i> Home</li></a>
-    <a routerLink="/recipes"><li class="rounded-xs p-3 hover:bg-blue-300"> <i class="pi pi-book"></i> Recipes</li></a>
-    <a routerLink="/planning"><li class="rounded-xs p-3 hover:bg-blue-300"> <i class="pi pi-calendar"></i> Planning</li></a>
-    <a routerLink="/pantry"><li class="rounded-xs p-3 hover:bg-blue-300"> <i class="pi pi-rows-2"></i> Pantry</li></a>
-    <a routerLink="/groceries"><li class="rounded-xs p-3 hover:bg-blue-300"> <i class="pi pi-list"></i> Groceries</li></a>
-  </ul>
+<nav aria-label="Navigation mobile" class="flex justify-around bg-surface-0 border-t border-surface-200 py-1">
+  @for (item of items; track item.path) {
+    <a [routerLink]="item.path" routerLinkActive="text-primary font-bold"
+       class="flex flex-col items-center gap-0.5 px-2 py-1 text-xs">
+      <i [class]="item.icon" style="font-size: 1.2rem"></i>{{ item.label }}
+    </a>
+  }
 </nav>

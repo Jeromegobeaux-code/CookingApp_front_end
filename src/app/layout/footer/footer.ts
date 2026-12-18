@@ -1,14 +1,12 @@
 import { Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { PIcon } from '@primeicons/angular/p-icon';
-import { Home } from '@primeicons/angular/home';
-import { RouterLink } from '@angular/router';
-
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { NAV_ITEMS } from '../nav-items';
 
 @Component({
+  imports: [RouterLink, RouterLinkActive],
   selector: 'app-footer',
-  imports: [ButtonModule, PIcon, Home, RouterLink],
-  styleUrl: './footer.css',
   templateUrl: './footer.html',
 })
-export class Footer {}
+export class Footer {
+  protected readonly items = NAV_ITEMS;
+}

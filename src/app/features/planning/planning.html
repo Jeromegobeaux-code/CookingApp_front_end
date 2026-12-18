@@ -1,1 +1,52 @@
-<p>planning works!</p>
+<h1 class="text-3xl font-bold">Mes prochains repas</h1>
+<p class="text-muted-color mb-6">Semaine du {{ range }} · un repas le midi, un repas le soir</p>
+
+<div class="grid gap-3 md:grid-cols-2 xl:grid-cols-7">
+  @for (d of week; track d.iso) {
+    <section class="m-card flex flex-col gap-2" [class.m-today]="d.iso === data.today">
+      <h2 class="font-semibold capitalize">{{ d.label }}</h2>
+      @for (s of slots; track s.key) {
+        @let m = data.mealOn(d.iso, s.key);
+        <div class="text-xs uppercase text-muted-color">{{ s.label }}</div>
+        @if (m) {
+          @let r = data.recipe(m.recipeId);
+          <div class="rounded-xl p-2 flex flex-col gap-1" [style.background]="r.color">
+            <a [routerLink]="['/recipes', r.id]" class="flex flex-col gap-1 hover:underline">
+              <span class="text-2xl">{{ r.emoji }}</span>
+              <span class="font-medium leading-tight">{{ r.title }}</span>
+            </a>
+            @if (d.iso >= data.today) {
+              <span class="m-chip self-start" [class.m-ok]="data.canCook(r)" [class.m-ko]="!data.canCook(r)">
+                {{ data.canCook(r) ? 'Réalisable' : data.missingFor(r).length + ' manquant(s)' }}
+              </span>
+            }
+            <div class="flex gap-3 text-xs">
+              <button type="button" class="underline" (click)="pick(d.iso, d.label, s.key, s.label)">Changer</button>
+              <button type="button" class="underline" (click)="data.unplanMeal(d.iso, s.key)">Retirer</button>
+            </div>
+          </div>
+        } @else {
+          <button type="button" class="rounded-xl border border-dashed border-surface-300 p-2 text-sm text-muted-color hover:bg-surface-100"
+                  (click)="pick(d.iso, d.label, s.key, s.label)">+ Ajouter un repas</button>
+        }
+      }
+    </section>
+  }
+</div>
+
+@if (picking(); as p) {
+  <div class="m-modal-backdrop" (click)="picking.set(null)">
+    <div class="m-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <h2 class="text-xl font-semibold">Planifier un repas</h2>
+      <p class="text-muted-color mb-3 capitalize">{{ p.label }} · {{ p.slotLabel }}</p>
+      @for (r of data.recipes(); track r.id) {
+        <button type="button" class="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left hover:bg-surface-100" (click)="choose(r.id)">
+          <span class="m-emoji" [style.background]="r.color">{{ r.emoji }}</span>
+          <span class="grow">{{ r.title }}</span>
+          @if (data.canCook(r)) { <span class="m-chip m-ok">Réalisable</span> }
+        </button>
+      }
+      <button type="button" class="m-btn m-btn-outline mt-3" (click)="picking.set(null)">Annuler</button>
+    </div>
+  </div>
+}

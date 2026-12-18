@@ -47,3 +47,19 @@ body {
   --color-brand-navy-900: var(--p-navy-900);
   /* ...ajoute les autres paliers dont tu as besoin */
 }
+
+/* ---- Composants maison (démo) ---- */
+.m-card { background: var(--p-surface-0); border: 1px solid var(--p-surface-200); border-radius: .9rem; padding: 1rem; }
+.m-today { box-shadow: 0 0 0 2px var(--p-primary-color); }
+.m-emoji { width: 2.75rem; height: 2.75rem; border-radius: .7rem; display: grid; place-items: center; font-size: 1.5rem; flex-shrink: 0; }
+.m-btn { display: inline-flex; align-items: center; gap: .4rem; border-radius: .6rem; padding: .5rem .9rem; font-weight: 500; cursor: pointer; border: 1px solid var(--p-primary-color); background: var(--p-primary-color); color: var(--p-primary-contrast-color); }
+.m-btn:disabled { opacity: .5; cursor: not-allowed; }
+.m-btn-outline { background: transparent; color: var(--p-primary-color); }
+.m-chip { display: inline-block; border-radius: 999px; padding: .1rem .6rem; font-size: .75rem; background: var(--p-surface-100); color: var(--p-surface-700); }
+.m-ok { background: #d9f0ec; color: #0d4a42; }
+.m-ko { background: #fceded; color: #8a0000; }
+.m-alert { display: flex; gap: .75rem; align-items: flex-start; background: #fceded; border: 1px solid #f4c2c2; color: #6a0000; border-radius: .9rem; padding: .9rem 1rem; }
+.m-round { width: 2rem; height: 2rem; border-radius: 999px; border: 1px solid var(--p-surface-300); background: var(--p-surface-0); cursor: pointer; }
+.m-modal-backdrop { position: fixed; inset: 0; background: rgba(3, 43, 67, .45); display: grid; place-items: center; z-index: 50; padding: 1rem; }
+.m-modal { background: var(--p-surface-0); border-radius: 1rem; padding: 1.25rem; max-width: 28rem; width: 100%; max-height: 85vh; overflow: auto; }
+.m-input { border: 1px solid var(--p-surface-300); border-radius: .5rem; padding: .45rem .6rem; background: var(--p-surface-0); width: 100%; }

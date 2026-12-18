@@ -1,52 +1,26 @@
-import { Component } from '@angular/core';
-
-
-export interface IRecipe
-{
-  id: number;
-  name: string;
-  tags: string[];
-  picture: string;
-}
+import { Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { DemoDataService } from '../../core/demo-data.service';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-recipes',
-  styleUrl: './recipes.css',
   templateUrl: './recipes.html',
 })
 export class Recipes {
-  recipes: IRecipe[] = [
-    {
-      id: 1,
-      name: 'Lorem Ipsum',
-      tags: ['Lorem Ipsum', 'Lorem Ipsum', 'Lorem Ipsum', 'Lorem Ipsum'],
-      picture:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDpgoc77RtVS7rlvodNq3QzWvfe3x50Q1b26ufPFDNhTe3w0aVurNCT60&s=10',
-    },
+  protected readonly data = inject(DemoDataService);
+  protected readonly query = signal('');
+  protected readonly tag = signal<string | null>(null);
+  protected readonly tags = computed(() => [...new Set(this.data.recipes().flatMap((r) => r.tags))]);
+  protected readonly filtered = computed(() =>
+    this.data.recipes().filter(
+      (r) =>
+        r.title.toLowerCase().includes(this.query().toLowerCase()) &&
+        (this.tag() === null || r.tags.includes(this.tag()!)),
+    ),
+  );
 
-    {
-      id: 2,
-      name: 'Lorem Ipsum',
-      tags: ['Lorem Ipsum', 'Lorem Ipsum', 'Lorem Ipsum', 'Lorem Ipsum'],
-      picture:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDpgoc77RtVS7rlvodNq3QzWvfe3x50Q1b26ufPFDNhTe3w0aVurNCT60&s=10',
-    },
-
-    {
-      id: 3,
-      name: 'Lorem Ipsum',
-      tags: ['Lorem Ipsum', 'Lorem Ipsum', 'Lorem Ipsum', 'Lorem Ipsum'],
-      picture:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDpgoc77RtVS7rlvodNq3QzWvfe3x50Q1b26ufPFDNhTe3w0aVurNCT60&s=10',
-    },
-
-    {
-      id: 4,
-      name: 'Lorem Ipsum',
-      tags: ['Lorem Ipsum', 'Lorem Ipsum', 'Lorem Ipsum', 'Lorem Ipsum'],
-      picture:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDpgoc77RtVS7rlvodNq3QzWvfe3x50Q1b26ufPFDNhTe3w0aVurNCT60&s=10',
-    },
-  ];
+  protected toggleTag(t: string) {
+    this.tag.update((cur) => (cur === t ? null : t));
+  }
 }

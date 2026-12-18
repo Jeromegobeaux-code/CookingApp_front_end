@@ -1,11 +1,18 @@
-<body>
-<header class="bg-brand-red-500 text-amber-50 p-4">
-<app-header></app-header>
+<header class="bg-brand-red-500 text-white px-4 py-3 shadow sticky top-0 z-20">
+  <app-header></app-header>
 </header>
-<main class="grow p-4">
-  <router-outlet></router-outlet>
-</main>
-<footer class="bg-surface-0 dark:bg-surface-900 rounded-sm text-amber-50">
-<app-footer></app-footer>
-</footer>
-</body>
+<div class="flex flex-1">
+  @if (auth.isAuthenticated()) {
+    <aside class="hidden md:block w-60 shrink-0 border-r border-surface-200 bg-surface-0 p-3">
+      <app-nav></app-nav>
+    </aside>
+  }
+  <main class="grow min-w-0 p-4 md:p-8 pb-24 md:pb-8">
+    <div class="mx-auto max-w-6xl">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
+@if (auth.isAuthenticated()) {
+  <app-footer class="md:hidden fixed bottom-0 inset-x-0 z-20"></app-footer>
+}

@@ -1,8 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Header } from './layout/header/header';
 import { Nav } from './layout/nav/nav';
 import { Footer } from './layout/footer/footer';
+import { AuthService } from './core/auth.service';
 
 @Component({
   imports: [RouterOutlet, Header, Nav, Footer],
@@ -11,5 +12,5 @@ import { Footer } from './layout/footer/footer';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('front-end');
+  protected readonly auth = inject(AuthService);
 }

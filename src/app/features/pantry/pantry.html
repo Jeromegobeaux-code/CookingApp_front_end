@@ -1,1 +1,41 @@
-<p>pantry works!</p>
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+  <h1 class="text-3xl font-bold">Mon garde-manger</h1>
+  <button type="button" class="m-btn" (click)="adding.set(true)"><i class="pi pi-plus"></i> Ajouter un ingrédient</button>
+</div>
+
+@if (data.shortages().length) {
+  <div class="m-alert mb-6" role="alert">
+    <i class="pi pi-exclamation-triangle mt-1"></i>
+    <div>
+      <strong>Pénurie pour tes repas des 2 prochains jours :</strong>
+      <ul class="list-disc ml-5 mt-1">
+        @for (s of data.shortages(); track s.ingredient.id) {
+          <li>{{ s.ingredient.name }} : il manque {{ s.missing }} {{ s.ingredient.unit }} ({{ s.recipes.join(', ') }})</li>
+        }
+      </ul>
+      <a routerLink="/groceries" class="underline font-medium">Voir ma liste de courses</a>
+    </div>
+  </div>
+}
+
+<div class="grid gap-4 lg:grid-cols-2">
+  @for (g of groups(); track g.name) {
+    <section class="m-card">
+      <h2 class="text-lg font-semibold mb-2">{{ g.name }}</h2>
+      @for (p of g.items; track p.ingredientId) {
+        @let ing = data.ingredient(p.ingredientId);
+        <div class="flex items-center gap-2 py-1.5 border-b border-surface-200">
+          <span class="grow">{{ ing.name }}</span>
+          @if (p.quantity === 0) { <span class="m-chip m-ko">Épuisé</span> }
+          <button type="button" class="m-round" [attr.aria-label]="'Retirer ' + ing.name" (click)="data.adjustPantry(p.ingredientId, -data.step(ing))">−</button>
+          <span class="w-20 text-center font-medium">{{ p.quantity }} {{ ing.unit }}</span>
+          <button type="button" class="m-round" [attr.aria-label]="'Ajouter ' + ing.name" (click)="data.adjustPantry(p.ingredientId, data.step(ing))">+</button>
+        </div>
+      }
+    </section>
+  }
+</div>
+
+@if (adding()) {
+  <app-add-ingredient target="pantry" (closed)="adding.set(false)" />
+}
