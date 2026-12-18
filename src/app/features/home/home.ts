@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
-import { ButtonDirective } from 'primeng/button';
+import { Button, ButtonDirective } from 'primeng/button';
+import { Card } from 'primeng/card';
 @Component({
-  imports: [ButtonDirective],
+  imports: [ButtonDirective, Card, Button],
   selector: 'app-home',
   styleUrl: './home.css',
   templateUrl: './home.html',

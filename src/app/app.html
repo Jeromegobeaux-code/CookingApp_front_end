@@ -2,10 +2,21 @@
 <header class="bg-brand-red-500 text-amber-50 p-4">
 <app-header></app-header>
 </header>
+<div class="flex">
+<aside class="p-4 bg-surface-0 dark:bg-surface-900 text-amber-50">
+  <nav class="p-3 bg rounded-3xl">
+    <ul class="flex-col align-content: center; justify-content: center;">
+      <a routerLink="/home"><li class="rounded-xs p-3 hover:bg-blue-300"> <i class="pi pi-home"></i> Home</li></a>
+      <a routerLink="/recipes"><li class="rounded-xs p-3 hover:bg-blue-300"> <i class="pi pi-book"></i> Recipes</li></a>
+      <a routerLink="/planning"><li class="rounded-xs p-3 hover:bg-blue-300"> <i class="pi pi-calendar"></i> Planning</li></a>
+      <a routerLink="/pantry"><li class="rounded-xs p-3 hover:bg-blue-300"> <i class="pi pi-rows-2"></i> Pantry</li></a>
+      <a routerLink="/groceries"><li class="rounded-xs p-3 hover:bg-blue-300"> <i class="pi pi-list"></i> Groceries</li></a>
+    </ul>
+  </nav>
+</aside>
 <main class="grow p-4">
+
   <router-outlet></router-outlet>
 </main>
-<footer class="bg-surface-0 dark:bg-surface-900 rounded-sm text-amber-50">
-<app-footer></app-footer>
-</footer>
+</div>
 </body>
