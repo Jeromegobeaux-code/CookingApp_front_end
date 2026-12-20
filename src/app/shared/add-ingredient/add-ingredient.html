@@ -1,0 +1,30 @@
+<div class="m-modal-backdrop" (click)="closed.emit()">
+  <div class="m-modal flex flex-col gap-3" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+    <h2 class="text-xl font-semibold">{{ target() === 'pantry' ? 'Ajouter au garde-manger' : 'Ajouter à la liste de courses' }}</h2>
+    <label class="flex flex-col gap-1">Ingrédient
+      <select class="m-input" [(ngModel)]="choice">
+        @for (i of sorted(); track i.id) { <option [ngValue]="i.id">{{ i.name }}</option> }
+        <option [ngValue]="null">➕ Nouvel ingrédient…</option>
+      </select>
+    </label>
+    @if (choice === null) {
+      <label class="flex flex-col gap-1">Nom <input class="m-input" [(ngModel)]="name" placeholder="ex. Basilic" /></label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1">Catégorie
+          <select class="m-input" [(ngModel)]="category">@for (c of categories; track c) { <option [value]="c">{{ c }}</option> }</select>
+        </label>
+        <label class="flex flex-col gap-1">Unité
+          <select class="m-input" [(ngModel)]="newUnit">@for (u of units; track u) { <option [value]="u">{{ u }}</option> }</select>
+        </label>
+      </div>
+    }
+    <label class="flex flex-col gap-1">Quantité ({{ unit() }})
+      <input type="number" min="1" class="m-input" [(ngModel)]="quantity" />
+    </label>
+    @if (error()) { <p class="text-sm" style="color:#d00000" role="alert">{{ error() }}</p> }
+    <div class="flex justify-end gap-2">
+      <button type="button" class="m-btn m-btn-outline" (click)="closed.emit()">Annuler</button>
+      <button type="button" class="m-btn" (click)="submit()"><i class="pi pi-check"></i> Ajouter</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<a routerLink="/recipes" class="text-primary underline">← Retour aux recettes</a>
+<h1 class="text-3xl font-bold mt-4 mb-6">Nouvelle recette</h1>
+
+<div class="grid gap-6 md:grid-cols-2">
+  <section class="m-card flex flex-col gap-3">
+    <label class="flex flex-col gap-1">Titre <input class="m-input" [(ngModel)]="title" placeholder="ex. Tarte aux pommes" /></label>
+    <div>
+      <div class="mb-1">Icône</div>
+      <div class="flex flex-wrap gap-2">
+        @for (e of emojis; track e[0]; let i = $index) {
+          <button type="button" class="m-emoji" [style.background]="e[1]" [style.outline]="emoji === i ? '3px solid var(--p-primary-color)' : 'none'"
+                  [attr.aria-label]="'Icône ' + e[0]" (click)="emoji = i">{{ e[0] }}</button>
+        }
+      </div>
+    </div>
+    <div class="grid grid-cols-3 gap-3">
+      <label class="flex flex-col gap-1">Minutes <input type="number" min="1" class="m-input" [(ngModel)]="minutes" /></label>
+      <label class="flex flex-col gap-1">Personnes <input type="number" min="1" class="m-input" [(ngModel)]="servings" /></label>
+      <label class="flex flex-col gap-1">Kcal <input type="number" min="0" class="m-input" [(ngModel)]="calories" /></label>
+    </div>
+    <label class="flex flex-col gap-1">Tags (séparés par des virgules) <input class="m-input" [(ngModel)]="tags" placeholder="Dessert, Familial" /></label>
+  </section>
+
+  <section class="m-card flex flex-col gap-2">
+    <h2 class="text-xl font-semibold">Ingrédients</h2>
+    @for (l of lines; track $index) {
+      <div class="flex items-center gap-2">
+        <select class="m-input grow" aria-label="Ingrédient" [(ngModel)]="l.ingredientId">
+          @for (i of sorted(); track i.id) { <option [ngValue]="i.id">{{ i.name }}</option> }
+        </select>
+        <input type="number" min="1" class="m-input" style="width:5.5rem" aria-label="Quantité" [(ngModel)]="l.quantity" />
+        <span class="w-10 text-muted-color">{{ data.ingredient(l.ingredientId).unit }}</span>
+        <button type="button" class="m-round" aria-label="Retirer l'ingrédient" (click)="removeLine($index)">×</button>
+      </div>
+    }
+    <button type="button" class="m-btn m-btn-outline self-start" (click)="addLine()"><i class="pi pi-plus"></i> Ingrédient</button>
+  </section>
+
+  <section class="m-card flex flex-col gap-2 md:col-span-2">
+    <h2 class="text-xl font-semibold">Préparation</h2>
+    @for (s of steps; track $index) {
+      <div class="flex items-start gap-2">
+        <span class="mt-2 font-bold">{{ $index + 1 }}.</span>
+        <textarea class="m-input grow" rows="2" aria-label="Étape" [(ngModel)]="s.text"></textarea>
+        <button type="button" class="m-round" aria-label="Retirer l'étape" (click)="removeStep($index)">×</button>
+      </div>
+    }
+    <button type="button" class="m-btn m-btn-outline self-start" (click)="addStep()"><i class="pi pi-plus"></i> Étape</button>
+  </section>
+</div>
+
+@if (error()) { <p class="mt-4" style="color:#d00000" role="alert">{{ error() }}</p> }
+<button type="button" class="m-btn mt-4" (click)="save()"><i class="pi pi-check"></i> Enregistrer la recette</button>
