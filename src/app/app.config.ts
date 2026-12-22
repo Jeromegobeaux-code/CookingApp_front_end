@@ -11,7 +11,7 @@ import { authInterceptor } from './core/auth.interceptor';
 import { AuthService } from './core/auth.service';
 import { provideClientHydration } from '@angular/platform-browser';
 import { providePrimeNG } from 'primeng/config';
-import AppPreset from './shared/theme/app-preset';
+import AppPreset from './theme/app-preset';
 
 export const appConfig: ApplicationConfig = {
   providers: [

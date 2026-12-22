@@ -69,10 +69,9 @@ const PANTRY: [number, number][] = [[1, 4], [2, 3], [3, 6], [4, 2], [5, 1], [7, 
   [13, 8], [14, 1000], [15, 100], [16, 60], [17, 100], [21, 150], [23, 100], [24, 400], [26, 500], [27, 30]];
 
 /** [décalage en jours par rapport à aujourd'hui, moment, id recette] */
-const PLANNED: [number, MealSlot, number][] = [[-1, 'lunch', 3], [-1, 'dinner', 4], [0, 'lunch', 6], [0, 'dinner', 1], [1, 'lunch', 3],
-  [1, 'dinner', 7], [2, 'lunch', 5], [3, 'dinner', 2], [4, 'lunch', 8], [5, 'dinner', 9]];
+const PLANNED: [number, MealSlot, number][] = [];
 
-const SHOPPING: [number, number][] = [[12, 100], [17, 100], [18, 300], [22, 200], [20, 250], [19, 250], [25, 200], [5, 2], [6, 1]];
+const SHOPPING: [number, number][] = [];
 
 @Injectable({ providedIn: 'root' })
 export class DemoDataService {

@@ -50,3 +50,22 @@
     </div>
   </div>
 }
+
+@if (notice(); as n) {
+  <div class="m-modal-backdrop" (click)="notice.set(null)">
+    <div class="m-modal" role="alertdialog" aria-modal="true" aria-labelledby="notice-title" (click)="$event.stopPropagation()">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="m-emoji" style="background:#d9f0ec">🛒</span>
+        <h2 id="notice-title" class="text-xl font-semibold">Ajouté à ta liste de courses</h2>
+      </div>
+      <p class="mb-2">Il te manquait des ingrédients pour <strong>{{ n.title }}</strong> :</p>
+      <ul class="list-disc ml-5 mb-4">
+        @for (i of n.items; track i) { <li>{{ i }}</li> }
+      </ul>
+      <div class="flex justify-end gap-2">
+        <button type="button" class="m-btn m-btn-outline" (click)="notice.set(null)">OK</button>
+        <a routerLink="/groceries" class="m-btn" (click)="notice.set(null)">Voir ma liste</a>
+      </div>
+    </div>
+  </div>
+}

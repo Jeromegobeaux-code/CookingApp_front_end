@@ -3,7 +3,7 @@
 <button type="button" class="m-btn mb-6" (click)="adding.set(true)"><i class="pi pi-plus"></i> Ajouter un article</button>
 
 @if (data.shopping().length === 0) {
-  <div class="m-card text-center py-10">Tout est acheté 🎉</div>
+  <div class="m-card text-center py-10">Ta liste de courses est vide 🛒<br><span class="text-muted-color">Planifie un repas : les ingrédients manquants s'ajouteront ici automatiquement.</span></div>
 } @else {
   <div class="grid gap-4 lg:grid-cols-2">
     @for (g of groups(); track g.name) {

@@ -23,9 +23,22 @@ export class Planning {
   protected pick(iso: string, label: string, slot: MealSlot, slotLabel: string) {
     this.picking.set({ iso, slot, label, slotLabel });
   }
+  /** Pop-up « ingrédients ajoutés à la liste de courses ». */
+  protected readonly notice = signal<{ title: string; items: string[] } | null>(null);
+
   protected choose(recipeId: number) {
     const p = this.picking();
-    if (p) this.data.planMeal(p.iso, p.slot, recipeId);
     this.picking.set(null);
+    if (!p) return;
+    this.data.planMeal(p.iso, p.slot, recipeId);
+    const r = this.data.recipe(recipeId);
+    const missing = this.data.missingFor(r);
+    if (missing.length) {
+      this.data.addMissingToShopping(r); // ajout automatique à la liste de courses
+      this.notice.set({
+        title: r.title,
+        items: missing.map((m) => `${m.missing} ${m.ingredient.unit} de ${m.ingredient.name.toLowerCase()}`),
+      });
+    }
   }
 }
